@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Safety Test Page</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .test-container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 { margin-top: 0; color: #1c1e21; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+        }
+        .info {
+            font-size: 14px;
+            color: #65676b;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="test-container">
+    <h2>Test Your Extension</h2>
+    <p class="info">Type in the field below to see the <b>Password Safety Checker</b> in action.</p>
+    
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Type a password...">
+    </div>
+
+    <div class="form-group">
+        <label for="username">Username (Non-password field)</label>
+        <input type="text" id="username" placeholder="Checker won't show here">
+    </div>
+</div>
+
+</body>
+</html>

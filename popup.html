@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg: #0f172a;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            width: 280px;
+            padding: 20px;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .header img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            margin: 0;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .setting-info h3 {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .setting-info p {
+            margin: 4px 0 0;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #334155;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        .footer {
+            margin-top: 24px;
+            font-size: 10px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .security-note {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 16px;
+            font-size: 11px;
+            border-left: 3px solid var(--primary);
+        }
+
+        /* Generator Styles */
+        .generator-box {
+            display: flex;
+            width: 100%;
+            gap: 8px;
+        }
+
+        #generatedPass {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 8px;
+            border-radius: 6px;
+            flex-grow: 1;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        #generateBtn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        #generateBtn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="icon.png" alt="Logo">
+        <h1>Safety Checker</h1>
+    </div>
+
+    <div class="setting-item">
+        <div class="setting-info">
+            <h3>Real-time Analysis</h3>
+            <p>Show safety tooltips on inputs</p>
+        </div>
+        <label class="switch">
+            <input type="checkbox" id="enableToggle" checked>
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="setting-item" style="flex-direction: column; align-items: flex-start; gap: 12px; border-bottom: none;">
+        <div class="setting-info">
+            <h3>Password Generator</h3>
+            <p>Generate a super-secure password</p>
+        </div>
+        <div class="generator-box">
+            <input type="text" id="generatedPass" readonly placeholder="Click Generate...">
+            <button id="generateBtn">Generate</button>
+        </div>
+        <button id="copyBtn" style="display: none; width: 100%; margin-top: 4px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px; border-radius: 6px; cursor: pointer;">Copy to Clipboard</button>
+    </div>
+
+    <div class="security-note">
+        🔒 <b>Privacy First:</b> Passwords are analyzed locally. We never store or transmit your data.
+    </div>
+
+    <div class="footer">
+        v1.0 • Designed for Security
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
